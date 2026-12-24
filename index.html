@@ -73,7 +73,11 @@ body:not(.admin) .adm{display:none!important}body:not(.admin) .actions .ed{displ
 #rtabs{flex-wrap:nowrap}#rtabs button{flex:1 1 auto;min-width:0;padding:9px 4px;font-size:clamp(11px,3.4vw,14px);white-space:nowrap}
 #ayahs .ay{flex-wrap:nowrap;gap:6px}
 #ayahs .ay button{flex:1 1 auto;min-width:0;padding:9px 4px;white-space:nowrap;font-size:clamp(11px,3.3vw,14px)}
-</style></head>
+</style><style>/* লেখার লাইন ভাঙা ও ফাঁকা লাইন দেখানো */
+.item .arabic,.item .pron,.item .translation,.item p,.ev .arabic,.ev .pron{white-space:pre-wrap}
+.item>.arabic,.item>.pron,.item>.translation{margin-bottom:14px}
+</style>
+</head>
 <body><div class="app">
 <header><div class="top"><div class="brand"><div class="logo">☪</div><div><h1>নূর</h1><small>প্রতিদিনের ইসলামিক সঙ্গী</small></div></div><div class="date" id="today"></div></div>
 <div class="greeting"><h2>আসসালামু আলাইকুম 🌿</h2><p>জ্ঞান, আমল ও প্রশান্তিতে ভরে উঠুক আপনার দিন।</p></div>
