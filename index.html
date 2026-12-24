@@ -1638,4 +1638,30 @@ b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoi
 addEventListener('appinstalled',()=>b.hidden=true);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 </script>
+<script>
+/* সার্চে সব বিভাগের লেখা দেখানো */
+(()=>{
+const box=document.createElement('div');box.id='xResults';$('pager').after(box);
+const norm=v=>String(v||'').normalize('NFC').toLowerCase();
+render=(old=>function(){old();box.replaceChildren();
+ const q=norm($('search').value.trim()),cat=$('searchCategory').value;
+ if(!q||q==='#admin'||cat!=='সব'||bookmarkOnly)return;
+ const found=[];
+ // উপরের ট্যাবের কারণে বাদ পড়া দোয়া-মাসায়েল
+ if(filter!=='সব')data.filter(x=>x.category!==filter&&norm([x.title,x.text,x.arabic,x.category,x.ref].join(' ')).includes(q))
+  .forEach(x=>found.push([x.category,x.title,[x.arabic,x.pron,x.text,x.ref]]));
+ // অন্য সব বিভাগ (হাদিস, আযকার, নামাজ ইত্যাদি)
+ for(const [k,[name,rows,fl]] of Object.entries(C)){if(k==='ht')continue;
+  rows.forEach(r=>{const v=r.slice(0,fl.length);if(norm(v.join(' ')).includes(q))found.push([name,v[0],v.slice(1)])})}
+ if(!found.length)return;
+ if($('items').querySelector('.empty'))$('items').replaceChildren();
+ const add=(p,tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;p.append(e);return e};
+ add(box,'h4','','অন্যান্য বিভাগে পাওয়া গেছে ('+bn(found.length)+'টি)');
+ found.slice(0,50).forEach(([name,title,parts])=>{const c=add(box,'article','item','');
+  add(c,'span','pill',name);add(c,'h4','',title);
+  parts.filter(Boolean).forEach(t=>add(c,'div',/^[\u0600-\u06FF]/.test(t)?'arabic':'translation',t))});
+ if(found.length>50)add(box,'p','muted','আরও ফলাফল আছে, আরেকটু নির্দিষ্ট শব্দ লিখুন।');
+})(render);
+})();
+</script>
 </body></html>
