@@ -80,8 +80,8 @@ body:not(.admin) .adm{display:none!important}body:not(.admin) .actions .ed{displ
 <div class="backup-row" style="margin-top:8px"><select id="searchCategory" onchange="filter='সব';bookmarkOnly=false;render()" aria-label="বিভাগ অনুযায়ী খুঁজুন"><option value="সব">সব বিভাগ</option><option>দোয়া ও দুরুদ</option><option>জিকির ও আযকার</option><option>নামাজ শিক্ষা</option><option>মাসায়েল</option><option>কুরআন</option><option>ইসলামিক ক্যালেন্ডার</option></select><button class="secondary" onclick="clearSearch()">ফিল্টার মুছুন</button></div>
 <div class="section-head"><h3>দ্রুত ব্যবহার</h3><span class="muted">ফ্রি সুবিধা</span></div>
 <section class="item" id="dayCard" style="margin-bottom:14px"></section><div id="lnRemind" class="item" style="margin-bottom:14px" hidden></div><div id="jmRemind" class="item" style="margin-bottom:14px" hidden></div><div id="dbRemind" class="item" style="margin-bottom:14px" hidden></div><div id="bkRemind" class="item" style="margin-bottom:14px" hidden><h4>💾 ব্যাকআপ নেওয়ার সময় হয়েছে</h4><p class="muted" id="bkInfo"></p><div class="ay"><button class="primary" onclick="backupData()">ব্যাকআপ ডাউনলোড</button><button class="secondary" onclick="snoozeBackup()">৭ দিন পরে মনে করান</button></div></div><button class="primary" style="width:100%;padding:15px;margin-bottom:14px" onclick="openToday()">📋 আজকের আমল</button><section class="tool" id="ramadan" hidden></section>
-<div class="section-head"><h3>ইবাদত</h3><span class="muted">ভাগে চাপ দিন</span></div><details class="grp" data-g="dua"><summary>📿 যিকির ও দোয়া <span class="muted">(৪টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openAzkarNow()">🌅 সকাল-সন্ধ্যার আযকার <span id="azm"></span></button><button class="secondary" onclick="openTasbih()">📿 তাসবিহ মোড</button><button class="secondary" onclick="openSitDua()">🤲 পরিস্থিতি অনুযায়ী দোয়া</button><button class="secondary" onclick="openMemo()">🧠 দোয়া মুখস্থ মোড</button></div></details><details class="grp" data-g="quran"><summary>📗 কুরআন, রোজা ও রমজান <span class="muted">(৪টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openQuran()">📗 কুরআন ও অডিও</button><button class="secondary" onclick="openRamTrack()">🌙 তারাবিহ ও রোজার ট্র্যাকার</button><button class="secondary" onclick="openFast()">🗓 সুন্নত রোজার ক্যালেন্ডার</button><button class="secondary" onclick="openLast()">✨ শেষ দশ রাত ও ইতিকাফ</button></div></details><details class="grp" data-g="salat"><summary>🕌 নামাজ সমূহ <span class="muted">(৬টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openRemind()">⏰ নামাজ, সেহরি ও ইফতার রিমাইন্ডার</button><button class="primary" onclick="openPrayerLib()">📚 সব নামাজ</button><button class="secondary" onclick="openQibla()">🧭 কিবলা দিক</button><button class="secondary" onclick="openMosques()">📍 কাছের মসজিদ</button><button class="secondary" onclick="openJuma()">🕌 জুমার চেকলিস্ট</button><button class="secondary" onclick="openNafl()">⛔ নামাজের নিষিদ্ধ সময়</button></div></details><details class="grp" data-g="amal"><summary>📊 আমল ও হিসাব <span class="muted">(৭টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openAmal()">✅ নিজের আমল তালিকা</button><button class="secondary" onclick="openDiary()">📔 তওবা ডায়েরি</button><button class="secondary" onclick="openReport()">📊 সাপ্তাহিক রিপোর্ট</button><button class="secondary" onclick="openQaza()">🧮 কাজা হিসাব</button><button class="secondary" onclick="openZakat()">💰 যাকাত</button><button class="secondary" onclick="openFq()">🐄 ফিতরা ও কুরবানি</button><button class="secondary" onclick="openDebt()">🤝 ঋণ ও আমানত</button></div></details><details class="grp" data-g="ilm"><summary>📚 জানুন ও শিখুন <span class="muted">(৬টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openH40()">📜 ৪০ হাদিস</button><button class="secondary" onclick="openNames()">✨ আল্লাহর ৯৯ নাম</button><button class="secondary" onclick="openStory('sr')">🕋 সীরাত টাইমলাইন</button><button class="secondary" onclick="openStory('sh')">🌟 নবী-রাসুল ও সাহাবিদের কাহিনি</button><button class="secondary" onclick="openBaby()">👶 ইসলামী নাম ও অর্থ</button><button class="secondary" onclick="openHadith()">📖 হাদিস সমূহ</button></div></details><details class="grp" data-g="quiz"><summary>কুইজ <span class="muted">(১টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openQuiz()">ইসলামিক কুইজ</button></div></details>
-<div class="section-head"><h3>সহায়তা</h3></div><div class="azbtn"><button class="secondary" onclick="openComplaint()">📝 অভিযোগ ও পরামর্শ</button><button class="secondary" onclick="publicCp()">📋 সব অভিযোগ ও অবস্থা</button></div>
+<div class="section-head"><h3>ইবাদত</h3><span class="muted">ভাগে চাপ দিন</span></div><details class="grp" data-g="dua"><summary>📿 যিকির ও দোয়া <span class="muted">(৪টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openAzkarNow()">🌅 সকাল-সন্ধ্যার আযকার <span id="azm"></span></button><button class="secondary" onclick="openTasbih()">📿 তাসবিহ মোড</button><button class="secondary" onclick="openSitDua()">🤲 পরিস্থিতি অনুযায়ী দোয়া</button><button class="secondary" onclick="openMemo()">🧠 দোয়া মুখস্থ মোড</button></div></details><details class="grp" data-g="quran"><summary>📗 কুরআন, রোজা ও রমজান <span class="muted">(৪টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openQuran()">📗 কুরআন ও অডিও</button><button class="secondary" onclick="openRamTrack()">🌙 তারাবিহ ও রোজার ট্র্যাকার</button><button class="secondary" onclick="openFast()">🗓 সুন্নত রোজার ক্যালেন্ডার</button><button class="secondary" onclick="openLast()">✨ শেষ দশ রাত ও ইতিকাফ</button></div></details><details class="grp" data-g="salat"><summary>🕌 নামাজ সমূহ <span class="muted">(৬টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openRemind()">⏰ নামাজ, সেহরি ও ইফতার রিমাইন্ডার</button><button class="primary" onclick="openPrayerLib()">📚 সব নামাজ</button><button class="secondary" onclick="openQibla()">🧭 কিবলা দিক</button><button class="secondary" onclick="openMosques()">📍 কাছের মসজিদ</button><button class="secondary" onclick="openJuma()">🕌 জুমার চেকলিস্ট</button><button class="secondary" onclick="openNafl()">⛔ নামাজের নিষিদ্ধ সময়</button></div></details><details class="grp" data-g="amal"><summary>📊 আমল ও হিসাব <span class="muted">(৭টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openAmal()">✅ নিজের আমল তালিকা</button><button class="secondary" onclick="openDiary()">📔 তওবা ডায়েরি</button><button class="secondary" onclick="openReport()">📊 সাপ্তাহিক রিপোর্ট</button><button class="secondary" onclick="openQaza()">🧮 কাজা হিসাব</button><button class="secondary" onclick="openZakat()">💰 যাকাত</button><button class="secondary" onclick="openFq()">🐄 ফিতরা ও কুরবানি</button><button class="secondary" onclick="openDebt()">🤝 ঋণ ও আমানত</button></div></details><details class="grp" data-g="ilm"><summary>📚 জানুন ও শিখুন <span class="muted">(৬টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openH40()">📜 ৪০ হাদিস</button><button class="secondary" onclick="openNames()">✨ আল্লাহর ৯৯ নাম</button><button class="secondary" onclick="openStory('sr')">🕋 সীরাত টাইমলাইন</button><button class="secondary" onclick="openStory('sh')">🌟 নবী-রাসুল ও সাহাবিদের কাহিনি</button><button class="secondary" onclick="openBaby()">👶 ইসলামী নাম ও অর্থ</button><button class="secondary" onclick="openHadith()">📖 হাদিস সমূহ</button></div></details><details class="grp" data-g="digital"><summary>🛡️ Noor Digital Protection <span class="muted">(৭টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openDp('dns')">🛡️ Family DNS Protection</button><button class="secondary" onclick="openDp('yt')">▶️ YouTube Protection Guide</button><button class="secondary" onclick="openDp('meta')">👥 Facebook &amp; Instagram Protection Guide</button><button class="secondary" onclick="openDp('tt')">🎵 TikTok Protection Guide</button><button class="secondary" onclick="openDp('ss')">🔍 Google SafeSearch</button><button class="secondary" onclick="openDp('time')">⏳ Social Media Time Control</button><button class="secondary" onclick="openDp('check')">✅ Daily Protection Checklist</button></div></details><details class="grp" data-g="quiz"><summary>কুইজ <span class="muted">(১টি)</span></summary><div class="azbtn"><button class="secondary" onclick="openQuiz()">ইসলামিক কুইজ</button></div></details>
+<div class="section-head"><h3>সহায়তা</h3></div><div class="azbtn"><button class="secondary" onclick="openComplaint()">📝 অভিযোগ ও পরামর্শ</button><button class="secondary adm" onclick="publicCp()">📋 সব অভিযোগ ও অবস্থা</button></div>
 <div class="tools">
  <section class="tool"><h4>📿 জিকির কাউন্টার</h4><select id="zikrName" aria-label="জিকির বাছুন" onchange="pickZikr()"><option>সুবহানাল্লাহ</option><option>আলহামদুলিল্লাহ</option><option>আল্লাহু আকবার</option><option>আস্তাগফিরুল্লাহ</option></select><div class="counter" id="count">০</div><button class="count-btn" onclick="addCount()">+ গণনা</button> <button onclick="resetCount()">রিসেট</button><div class="muted" id="goalStatus">লক্ষ্য: ১০০</div><input id="goalInput" type="number" min="1" value="100" aria-label="জিকিরের লক্ষ্য"><button onclick="saveGoal()">লক্ষ্য সেট</button></section>
  <section class="tool"><h4>❤️ বুকমার্ক</h4><p>পছন্দের দোয়া ও কনটেন্ট এক জায়গায় রাখুন।</p><button onclick="showBookmarks()">বুকমার্ক দেখুন</button><div class="muted" id="bookmarkCount">০টি সংরক্ষিত</div></section>
@@ -111,10 +111,11 @@ body:not(.admin) .adm{display:none!important}body:not(.admin) .actions .ed{displ
 <p class="muted" id="locStatus"></p>
 <div class="field"><label>হিসাব পদ্ধতি</label><select id="method" onchange="setCfg('method',this.value)"><option value="karachi">করাচি (১৮°/১৮°)</option><option value="mwl">মুসলিম ওয়ার্ল্ড লীগ</option><option value="egypt">মিশর</option></select></div>
 <div class="field"><label>আসরের হিসাব</label><select id="asr" onchange="setCfg('asr',Number(this.value))"><option value="2">হানাফি</option><option value="1">শাফেয়ি, মালিকি, হাম্বলি</option></select></div>
-<button class="secondary" onclick="closeSettings();openTimes()">হাতে সময় লিখুন</button>
+<details><summary>⏱ সময় মিনিটে যোগ-বিয়োগ</summary><div id="ofBody"></div></details><button class="secondary" onclick="closeSettings();openTimes()">হাতে সময় লিখুন</button>
 <div class="backup-row" style="margin-top:10px"><label class="muted">হিজরি তারিখ মেলান: <select id="hijriAdj" onchange="setHijri(this.value)"><option value="-2">২ দিন পেছনে</option><option value="-1">১ দিন পেছনে</option><option value="0">পরিবর্তন নেই</option><option value="1">১ দিন সামনে</option></select></label></div></div></details>
 <details class="grp" data-g="set-ram"><summary>🌙 রমজান মোড</summary><div style="margin-bottom:12px"><div class="backup-row"><select id="ramMode" aria-label="রমজান মোড" onchange="store('noorRam',this.value);ramadan()"><option value="auto">রমজানে নিজে চালু</option><option value="on">এখনই চালু</option><option value="off">বন্ধ</option></select><label class="muted">ফজরের আগে সতর্কতা <select id="ramGap" onchange="store('noorGap',Number(this.value));ramadan()"><option value="0">০ মিনিট</option><option value="3">৩ মিনিট</option><option value="5">৫ মিনিট</option><option value="10">১০ মিনিট</option></select></label></div></div></details>
 <details class="grp" data-g="set-data"><summary>💾 ডেটা সুরক্ষা ও ব্যাকআপ</summary><div style="margin-bottom:12px"><p class="muted">আপনার ডিভাইসে ফ্রি</p><div class="tool"><p>কনটেন্ট, বুকমার্ক ও জিকিরের লক্ষ্য JSON ফাইলে ব্যাকআপ নিন। পরে সেই ফাইল দিয়ে পুনরুদ্ধার করতে পারবেন।</p><div class="backup-row"><button onclick="backupData()">💾 ব্যাকআপ ডাউনলোড</button><button onclick="document.getElementById('restoreFile').click()">↩ পুনরুদ্ধার</button><input id="restoreFile" type="file" accept="application/json,.json" hidden onchange="restoreData(event)"></div></div></div></details>
+<div class="backup-row" style="margin-bottom:12px"><button onclick="closeSettings();openDp('ab')">ℹ️ আমাদের সম্পর্কে</button><button onclick="closeSettings();openDp('pv')">🔒 গোপনীয়তা নীতি</button></div>
 <button class="primary adm" onclick="closeSettings();openAdminPanel()">🛠 অ্যাডমিন প্যানেল</button>
 <div class="modal-actions"><button class="primary" onclick="closeSettings()">বন্ধ করুন</button></div></div></div>
 <div class="modal" id="azkar"><div class="dialog"><div id="azBody"></div><div class="modal-actions"><button class="secondary" onclick="closeAzkar()">বন্ধ করুন</button></div></div></div>
@@ -128,6 +129,7 @@ body:not(.admin) .adm{display:none!important}body:not(.admin) .actions .ed{displ
 <div class="modal" id="sitDua"><div class="dialog" style="max-height:90vh;overflow:auto"><h3>পরিস্থিতি অনুযায়ী দোয়া</h3><div class="search">⌕ <input id="sdFind" placeholder="যেমন: সফর, ব্যথা, ঋণ, ঘুম" aria-label="দোয়া খুঁজুন" oninput="showSitDua()"></div><div class="tabs" id="sdTabs" style="margin-top:10px;flex-wrap:wrap"></div><div class="ay adm"><button class="primary" onclick="sdAdmin(true)">＋ নতুন দোয়া</button><button class="secondary" onclick="sdAdmin()">✏️ দোয়া ও পরিস্থিতি পরিচালনা</button></div><div class="content-list" id="sdList" style="grid-template-columns:1fr"></div><div class="modal-actions"><button class="secondary" onclick="document.getElementById('sitDua').classList.remove('show')">বন্ধ করুন</button></div></div></div>
 <div class="modal" id="memo"><div class="dialog" style="max-height:90vh;overflow:auto"><h3>দোয়া মুখস্থ মোড</h3><p id="mmSum"></p><div class="rtabs" id="mmCats"></div><input id="mmFind" class="secondary" style="width:100%;margin-bottom:8px" placeholder="শিরোনাম, আরবি, উচ্চারণ বা অর্থ দিয়ে খুঁজুন" oninput="mmPage=1;mmOne='';showMemo()"><div class="backup-row"><select id="mmHide" aria-label="কী লুকাবেন" onchange="showMemo()"><option value="ar">আরবি লুকান</option><option value="tr">অনুবাদ লুকান</option><option value="">সব দেখান</option></select><select id="mmShow" aria-label="কোন দোয়া দেখবেন" onchange="showMemo()"><option value="all">সব দোয়া</option><option value="todo">বাকি আছে</option><option value="done">মুখস্থ হয়েছে</option><option value="fav">⭐ আমার তালিকা</option></select></div><div id="mmTop"></div><div class="content-list" id="mmList" style="grid-template-columns:1fr;margin-top:10px"></div><div class="pager" id="mmPager"></div><div class="modal-actions"><button class="secondary" onclick="document.getElementById('memo').classList.remove('show')">বন্ধ করুন</button></div></div></div>
 <div class="modal" id="shareCard" style="z-index:9"><div class="dialog" style="max-height:90vh;overflow:auto"><h3>শেয়ার কার্ড</h3><img id="scImg" alt="দোয়ার কার্ড" style="width:100%;border-radius:12px"><p class="muted" id="scMsg"></p><div class="modal-actions"><button class="secondary" onclick="document.getElementById('shareCard').classList.remove('show')">বন্ধ করুন</button><button class="secondary" onclick="saveCard()">⬇ ডাউনলোড</button><button class="primary" onclick="sendCard()">📤 শেয়ার</button></div></div></div>
+<div class="modal" id="dpro"><div class="dialog" style="max-height:90vh;overflow:auto"><h3 id="dpTitle"></h3><div id="dpBody"></div><div class="modal-actions"><button class="secondary" onclick="document.getElementById('dpro').classList.remove('show')">বন্ধ করুন</button></div></div></div>
 <div class="modal" id="amal"><div class="dialog" style="max-height:90vh;overflow:auto"><h3>নিজের আমল তালিকা</h3><div class="backup-row"><input id="amName" maxlength="80" placeholder="যেমন: তাহাজ্জুদ, সদকা" aria-label="নতুন আমল" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;background:transparent;color:var(--ink)" onkeydown="if(event.key==='Enter')addAmal()"><button class="primary" onclick="addAmal()">যোগ করুন</button></div><p id="amSum"></p><div id="amList"></div><div class="modal-actions"><button class="secondary" onclick="document.getElementById('amal').classList.remove('show')">বন্ধ করুন</button></div></div></div>
 <div class="modal" id="admLogin" style="z-index:9"><div class="dialog"><h3>অ্যাডমিন লগইন</h3><div class="field"><label for="admPw">পাসওয়ার্ড</label><input id="admPw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')admSubmit()"></div><p class="muted" id="admMsg"></p><div class="modal-actions"><button class="secondary" onclick="closeAdmLogin()">বাতিল</button><button class="primary" onclick="admSubmit()">লগইন</button></div></div></div>
 <div class="modal" id="pwChange" style="z-index:9"><div class="dialog" style="max-height:90vh;overflow:auto"><h3>পাসওয়ার্ড বদলান</h3><div class="field"><label for="pwOld">বর্তমান পাসওয়ার্ড</label><input id="pwOld" type="password" autocomplete="current-password"></div><div class="field"><label for="pwNew">নতুন পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)</label><input id="pwNew" type="password" autocomplete="new-password"></div><div class="field"><label for="pwAgain">নতুন পাসওয়ার্ড আবার লিখুন</label><input id="pwAgain" type="password" autocomplete="new-password"></div><p class="muted" id="pwMsg"></p><textarea id="pwCode" readonly hidden aria-label="ফাইলের কোড" style="width:100%;min-height:80px" onfocus="this.select()"></textarea><div class="modal-actions"><button class="secondary" onclick="document.getElementById('pwChange').classList.remove('show')">বন্ধ করুন</button><button class="primary" onclick="savePw()">সংরক্ষণ</button></div></div></div>
@@ -651,8 +653,8 @@ const field=(label,html)=>`<div class="field"><label>${label}</label>${html}</di
 const when=t=>new Date(t).toLocaleString(LOC,{dateStyle:'medium',timeStyle:'short'});
 const card=x=>`<b>${esc(x.id)}</b> <span class="pill">${ST[x.st]}</span><div class="muted">${esc(x.type)} · ${when(x.at)}${x.name?' · '+esc(x.name):''}${x.contact?' · '+esc(x.contact):''}</div><p style="white-space:pre-wrap">${esc(x.msg)}</p>${x.reply?`<p class="banner" style="white-space:pre-wrap">উত্তর: ${esc(x.reply)}</p>`:''}`;
 function openComplaint(){cpShow('অভিযোগ ও পরামর্শ',field('ধরন',`<select id="cpType">${TY.map(t=>`<option>${t}</option>`).join('')}</select>`)+field('নাম (ঐচ্ছিক)','<input id="cpName">')+field('মোবাইল বা ইমেইল (ঐচ্ছিক)','<input id="cpContact">')+field('আপনার অভিযোগ','<textarea id="cpMsg" maxlength="2000"></textarea>')+`<div class="ay">${btn('জমা দিন','submitCp()','primary')}${btn('আমার অভিযোগ','myCp()')}${btn('উত্তর পেস্ট করুন','pasteCp()')}</div>`)}
-function submitCp(){let msg=$('cpMsg').value.trim();if(msg.length<5)return alert('অভিযোগটি একটু বিস্তারিত লিখুন।');let x={id:'N-'+Date.now().toString(36).toUpperCase(),at:Date.now(),type:$('cpType').value,name:$('cpName').value.trim(),contact:$('cpContact').value.trim(),msg,st:'new',reply:'',mine:true};cp.unshift(x);saveCp();
-cpShow('জমা হয়েছে',`<p>আপনার অভিযোগ নম্বর <b>${x.id}</b>। এটি এই ডিভাইসে জমা হয়েছে। অ্যাডমিনের কাছে পৌঁছাতে নিচের বোতামে পাঠান।</p><div class="ay">${btn('অ্যাডমিনকে পাঠান',`sendCp('${x.id}')`,'primary')}${btn('আমার অভিযোগ','myCp()')}</div>`)}
+function submitCp(){let msg=$('cpMsg').value.trim();if(msg.length<5)return alert('অভিযোগটি একটু বিস্তারিত লিখুন।');let x={id:'N-'+Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join(''),at:Date.now(),type:$('cpType').value,name:$('cpName').value.trim().slice(0,100),contact:$('cpContact').value.trim().slice(0,200),msg,st:'new',reply:'',mine:true};cp.unshift(x);saveCp();
+cpShow('জমা হয়েছে',`<p>আপনার অভিযোগ নম্বর <b>${x.id}</b>। ইন্টারনেট থাকলে এটি নিজে থেকেই অ্যাডমিনের কাছে পৌঁছাবে, না থাকলে পরে অ্যাপ খুললে যাবে।</p><div class="ay">${''}${btn('আমার অভিযোগ','myCp()')}</div>`)}
 function myCp(){cpShow('আমার অভিযোগ',btn('← নতুন অভিযোগ','openComplaint()')+(cp.filter(x=>x.mine).map(x=>`<div class="item" style="margin:8px 0">${card(x)}${btn('পাঠান',`sendCp('${esc(x.id)}')`)}</div>`).join('')||'<p class="muted">কোনো অভিযোগ নেই।</p>'))}
 async function sendCp(id){let x=findCp(id);if(!x)return;let {mine,del,...d}=x,text='NOOR-COMPLAINT:'+JSON.stringify(d);try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);alert('কপি হয়েছে। মেসেজে পেস্ট করে পাঠান।')}}catch(e){if(e.name!=='AbortError')await appPrompt('লেখাটি কপি করে পাঠান',text)}}
 function takeCp(r,asAdmin){if(!r||!/^N-[A-Z0-9]+$/.test(r.id)||!String(r.msg||'').trim()||!ST[r.st])return false;let t=v=>String(v||'').slice(0,2000),x={id:r.id,at:Number(r.at)||Date.now(),type:t(r.type),name:t(r.name),contact:t(r.contact),msg:t(r.msg),st:r.st,reply:t(r.reply)},old=findCp(x.id);
@@ -673,7 +675,7 @@ const guard=fn=>(...a)=>IS_ADMIN?fn(...a):undefined;
 openInbox=guard(openInbox);viewCp=guard(viewCp);replyCp=guard(replyCp);trashCp=guard(trashCp);purgeCp=guard(purgeCp);importCp=guard(importCp);exportCp=guard(exportCp);
 openContent=guard(openContent);openLib=guard(openLib);admin=guard(admin);openEditor=guard(openEditor);removeItem=guard(removeItem);openInbox=guard(openInbox);trashCp=guard(trashCp);if(typeof purgeCp==='function')purgeCp=guard(purgeCp);
 pasteCp=(old=>asAdmin=>(!asAdmin||IS_ADMIN)&&old(asAdmin))(pasteCp);
-function publicCp(){let list=cp.filter(x=>!x.del);cpShow('সব অভিযোগ ও অবস্থা',`<p class="muted">শুধু পড়ার জন্য · মোট ${bn(list.length)} · ${Object.entries(ST).map(([k,v])=>v+' '+bn(list.filter(x=>x.st===k).length)).join(' · ')}</p>`+(list.map(x=>`<div class="item" style="margin:8px 0">${card({...x,contact:''})}</div>`).join('')||'<p class="muted">কোনো অভিযোগ নেই।</p>'))}
+function publicCp(){if(!IS_ADMIN)return;let list=cp.filter(x=>!x.del);cpShow('সব অভিযোগ ও অবস্থা',`<p class="muted">শুধু পড়ার জন্য · মোট ${bn(list.length)} · ${Object.entries(ST).map(([k,v])=>v+' '+bn(list.filter(x=>x.st===k).length)).join(' · ')}</p>`+(list.map(x=>`<div class="item" style="margin:8px 0">${card({...x,contact:''})}</div>`).join('')||'<p class="muted">কোনো অভিযোগ নেই।</p>'))}
 document.querySelectorAll('#settings button').forEach(x=>{if(/openInbox|openContent|openLib|openEditor/.test(x.getAttribute('onclick')))x.classList.add('adm')});
 document.querySelector('[onchange*="editing"]').closest('label').classList.add('adm');
 document.querySelectorAll('#settings h4').forEach(h=>{if(/অ্যাডমিন|কনটেন্ট/.test(h.textContent))h.classList.add('adm')});
@@ -937,7 +939,7 @@ $('last').addEventListener('click',e=>{if(e.target.id==='last')e.target.classLis
 
 function naflTimes(now){const L=cfg.loc,at=(o,t,add=0)=>{const d=new Date(now);d.setDate(d.getDate()+o);const [h,m]=t.split(':').map(Number);d.setHours(h,m+add,0,0);return d},day=o=>{const d=new Date(now);d.setDate(d.getDate()+o);return calcTimes(d,L.lat,L.lng,cfg.method,cfg.asr)};
 const y=day(-1),t=day(0),n=day(1),gap=load('noorIshraq',15);
-const noon=at(0,t.dhuhr,-1),maghrib=at(0,t.maghrib),rise=new Date(2*noon-maghrib);
+const noon=at(0,t.dhuhr,-1-ofGet('dhuhr')),maghrib=at(0,t.maghrib),rise=new Date(2*noon-new Date(maghrib-ofGet('maghrib')*6e4));
 const night=(m,f)=>({from:new Date(f-(f-m)/3),to:f,half:new Date(+m+(f-m)/2)});
 let q=night(at(-1,y.maghrib),at(0,t.fajr));if(now>=q.to)q=night(maghrib,at(1,n.fajr));
 const plus=(d,m)=>new Date(+d+m*6e4);
@@ -1079,6 +1081,66 @@ const NP=[['ইশরাক','নফল','২ বা ৪','সূর্যোদ
 C.np=['নামাজ সমূহ',NP,NPF];ORIG.np=JSON.parse(JSON.stringify(NP));
 fit=(old=>function(k,row){const r=old(k,row);if(k==='np')r[1]=r[1].replace(/["'\\`$<>]/g,'')||'অন্যান্য';return r})(fit);
 applyContent(load('noorContent',{}));
+/* Noor Digital Protection */
+const DPT={dns:'Family DNS Protection',yt:'YouTube Protection Guide',meta:'Facebook & Instagram Protection Guide',tt:'TikTok Protection Guide',ss:'Google SafeSearch',time:'Social Media Time Control'};
+const DP=[
+['dns','আগে জানুন','Family DNS অনেক প্রাপ্তবয়স্ক ও ক্ষতিকর ওয়েবসাইট আটকায়, তবে সব নয়। অ্যাপের ভিতরের ছবি বা ভিডিও এটি বাছাই করতে পারে না এবং VPN দিয়ে এড়ানো যায়।'],
+['dns','Android: Private DNS','Settings → Network & internet (বা Connections) → Private DNS → hostname বেছে নিচের ঠিকানা লিখে Save করুন:\nfamily.cloudflare-dns.com'],
+['dns','বিকল্প ঠিকানা','family.adguard-dns.com\nfamily-filter-dns.cleanbrowsing.org'],
+['dns','iPhone ও Wi-Fi রাউটার','iPhone: Settings → Wi-Fi → নেটওয়ার্কের ⓘ → Configure DNS → Manual। এটি শুধু ওই Wi-Fi-তে কাজ করে, মোবাইল ডাটায় নয়।\nDNS: 1.1.1.3 ও 1.0.0.3\nরাউটারে একই DNS দিলে বাড়ির যন্ত্রগুলোতে প্রযোজ্য হয়।'],
+['yt','ছোট শিশু','YouTube Kids ব্যবহার করুন, অথবা Google Family Link দিয়ে তত্ত্বাবধানে থাকা (supervised) অ্যাকাউন্ট খুলে বয়স অনুযায়ী content setting বেছে দিন।'],
+['yt','Restricted Mode','YouTube অ্যাপে প্রোফাইল → Settings → General → Restricted Mode চালু করুন। প্রতিটি ডিভাইস ও ব্রাউজারে আলাদাভাবে করতে হয়; এটি শতভাগ নির্ভুল নয়।'],
+['yt','ইতিহাস ও Autoplay','Autoplay বন্ধ রাখুন। আপত্তিকর ভিডিওতে Not interested বা Report দিন, আর মাঝে মাঝে watch history দেখুন।'],
+['meta','Supervision চালু করুন','Meta Family Center (familycenter.meta.com) থেকে অভিভাবক ও সন্তানের অ্যাকাউন্ট যুক্ত করুন। সন্তানকে আমন্ত্রণ গ্রহণ করতে হবে।'],
+['meta','Privacy ও বার্তা','অ্যাকাউন্ট Private রাখুন। অপরিচিতদের message, tag ও group-এ যোগ করা সীমিত করুন।'],
+['meta','Content ও সময়','Sensitive content সবচেয়ে কম রাখুন, daily limit ও sleep mode চালু করুন। ক্ষতিকর অ্যাকাউন্ট Block ও Report করুন।'],
+['tt','Family Pairing','প্রোফাইল → ☰ → Settings and privacy → Family Pairing থেকে অভিভাবক ও সন্তানের অ্যাকাউন্ট যুক্ত করুন। TikTok-এর ন্যূনতম বয়স ১৩।'],
+['tt','Restricted Mode ও Screen time','Settings and privacy থেকে content preferences-এ Restricted Mode এবং Screen time-এ দৈনিক সীমা চালু করুন।'],
+['tt','Privacy','অ্যাকাউন্ট Private রাখুন, Direct message, comment ও Duet সীমিত করুন।'],
+['ss','SafeSearch চালু করুন','google.com/safesearch পেজে গিয়ে Filter বেছে নিন। এতে খোলামেলা ফলাফল আটকানো হয়।'],
+['ss','সন্তানের জন্য লক','Family Link থেকে সন্তানের অ্যাকাউন্টের SafeSearch নিয়ন্ত্রণ করুন, যাতে সে নিজে বন্ধ করতে না পারে।'],
+['time','Android','Settings → Digital Wellbeing & parental controls → App limits ও Bedtime mode ব্যবহার করুন।'],
+['time','iPhone','Settings → Screen Time → App Limits ও Downtime চালু করুন। সন্তানের ফোনে Screen Time passcode দিন।'],
+['time','পারিবারিক নিয়ম','নামাজ, খাবার, পড়াশোনা ও ঘুমের সময় ফোন দূরে রাখুন। ঘুমের ঘরে চার্জ না দেওয়ার অভ্যাস করুন।']
+].map(r=>[...r,false]);
+const DC=['Private DNS / Family DNS চালু আছে','SafeSearch ও Restricted Mode চালু আছে','আজ সোশ্যাল মিডিয়ার সময়সীমা মেনেছি','নামাজ ও ঘুমের সময় ফোন দূরে রেখেছি','সন্দেহজনক লিংক বা অপরিচিতের বার্তায় সাড়া দিইনি','দৃষ্টি হেফাজতের চেষ্টা করেছি','পরিবারের সাথে অনলাইন অভিজ্ঞতা নিয়ে কথা বলেছি'].map(t=>[t,false]);
+C.dp=['Digital Protection গাইড',DP,['বিভাগ','শিরোনাম','বিবরণ']];ORIG.dp=JSON.parse(JSON.stringify(DP));
+C.dc=['Daily Protection Checklist',DC,['কাজ']];ORIG.dc=JSON.parse(JSON.stringify(DC));
+fit=(old=>function(k,row){const r=old(k,row);if(k==='dp'&&!DPT[r[0]])r[0]='dns';return r})(fit);
+editRow=(old=>function(i){old(i);if(ck!=='dp'||!IS_ADMIN)return;const box=$('c0'),cur=i<0?dpK:DP[i][0];box.hidden=true;box.value=DPT[cur]?cur:'dns';
+box.insertAdjacentHTML('beforebegin',`<select aria-label="বিভাগ" onchange="$('c0').value=this.value">${Object.entries(DPT).map(([k,v])=>`<option value="${k}" ${k===box.value?'selected':''}>${v}</option>`).join('')}</select>`)})(editRow);
+let dpK='dns';
+function openDp(k){dpK=k;showDp();$('dpro').classList.add('show');$('dpro').firstElementChild.scrollTop=0}
+function showDp(){const check=dpK==='check',info=dpK==='ab'||dpK==='pv';let html;
+if(check){const v=daily('noorDp').v,n=DC.filter(r=>v[r[0]]).length;
+html=`<p class="muted">আজ ${bn(n)}/${bn(DC.length)} সম্পন্ন। প্রতিদিন নতুন করে শুরু হয়।</p>`+DC.map((r,i)=>`<label class="item" style="display:flex;gap:10px;margin:8px 0"><input type="checkbox" style="width:auto" ${v[r[0]]?'checked':''} onchange="dpTick(${i},this.checked)"><span>${esc(r[0])}</span></label>`).join('')}
+else html=(info?C[dpK][1].map(r=>[dpK,r[0],r[1]]):DP.filter(r=>r[0]===dpK)).map(r=>`<div class="item" style="margin:10px 0"><h3>${esc(r[1])}</h3><p style="white-space:pre-line;overflow-wrap:anywhere">${esc(r[2])}</p>${dpK==='dns'?(r[2].match(/^[a-z-]+(\.[a-z-]+)+$/gm)||[]).map(h=>`<button class="secondary" style="margin:4px 0" onclick="dpCopy('${h}',this)">📋 ${h} কপি</button>`).join(''):''}</div>`).join('')||'<p class="muted">এখনো কিছু যোগ করা হয়নি।</p>';
+if(!check&&!info&&dpK!=='dns')html+='<p class="muted">অ্যাপের আপডেটে মেনুর নাম কিছুটা বদলাতে পারে।</p>';
+if(IS_ADMIN)html+=`<button class="secondary" onclick="dpAdmin()">✏️ পরিচালনা</button>`;
+$('dpTitle').textContent=check?'Daily Protection Checklist':info?C[dpK][0]:DPT[dpK];$('dpBody').innerHTML=html}
+function dpTick(i,on){const d=daily('noorDp');d.v[DC[i][0]]=on;store('noorDp',d);showDp()}
+async function dpCopy(t,b){try{await navigator.clipboard.writeText(t);b.textContent='✓ কপি হয়েছে'}catch(e){prompt('কপি করুন:',t)}}
+function dpAdmin(){if(!IS_ADMIN)return;$('dpro').classList.remove('show');ck=dpK==='check'?'dc':dpK==='ab'||dpK==='pv'?dpK:'dp';openContent()}
+applyContent(load('noorContent',{}));
+/* আমাদের সম্পর্কে ও গোপনীয়তা নীতি */
+const AB=[
+['নূর অ্যাপ','দোয়া, যিকির, কুরআন, নামাজ ও ইসলামী শিক্ষার একটি অ্যাপ।'],
+['সূত্র','দোয়া ও হাদিসের সূত্র যেখানে দেওয়া আছে, সংশ্লিষ্ট লেখার সাথে দেখানো হয়।\nকুরআনের আয়াত ও অনুবাদ: api.alquran.cloud (quran-uthmani, bn.bengali)\nতিলাওয়াত: মিশারি আল-আফাসি (cdn.islamic.network, everyayah.com)\nনামাজের সময় ও কিবলা অ্যাপের ভিতরে হিসাব করা হয়; স্থানীয় মসজিদের সময়ের সাথে মিলিয়ে নিন।'],
+['যাচাইকারী আলেম','এখনো যোগ করা হয়নি।'],
+['যোগাযোগ','ইমেইল: sakiburrahman160@gmail.com\nঅথবা অ্যাপের "অভিযোগ ও পরামর্শ" অংশ থেকে জানান।']
+].map(r=>[...r,false]);
+const PV=[
+['ফোনে যা থাকে','বুকমার্ক, জিকিরের গণনা, আমল ও নামাজের হিসাব, ডায়েরি, যাকাত ও ঋণের হিসাব, সেটিংস ইত্যাদি আপনার ডিভাইসের ব্রাউজার বা অ্যাপের স্টোরেজে থাকে।'],
+['লোকেশন','অনুমতি দিলে নামাজের সময় ও কিবলার জন্য ব্যবহার হয় এবং ডিভাইসে জমা থাকে। "কাছের মসজিদ" চাপলে Google Maps খোলে, সেখানে Google-এর নীতি প্রযোজ্য।'],
+['সার্ভারে যা যায়','অভিযোগ বা পরামর্শ জমা দিলে ধরন, লেখা, নাম (দিলে) Google Firebase সার্ভারে যায়। অন্য ব্যবহারকারী আপনার অভিযোগ দেখতে পান না; অ্যাডমিন দেখেন। মোবাইল বা ইমেইল (দিলে) আলাদা রাখা হয়, শুধু অ্যাডমিনের যোগাযোগের জন্য।'],
+['বাইরের সেবা','কনটেন্ট হালনাগাদ, কুরআন ও অডিও আনতে ইন্টারনেটে Google Firebase, alquran.cloud, islamic.network ও everyayah.com-এর সাথে সংযোগ হয়। তারা IP ঠিকানার মতো প্রযুক্তিগত তথ্য পেতে পারে।'],
+['বিজ্ঞাপন','ইন্টারনেট থাকলে Android অ্যাপে Google AdMob-এর বিজ্ঞাপন দেখানো হয়। AdMob ডিভাইসের বিজ্ঞাপন আইডি, IP ঠিকানা ও ব্যবহার-সংক্রান্ত তথ্য সংগ্রহ করতে পারে।'],
+['তথ্য মোছা','ফোনের তথ্য মুছতে অ্যাপ বা ব্রাউজারের ডেটা মুছুন। সার্ভারের অভিযোগ মুছতে অভিযোগ নম্বর উল্লেখ করে sakiburrahman160@gmail.com ঠিকানায় ইমেইল করুন।'],
+['সর্বশেষ হালনাগাদ','২৪ ডিসেম্বর ২০২৬']
+].map(r=>[...r,false]);
+C.ab=['আমাদের সম্পর্কে',AB,['শিরোনাম','বিবরণ']];ORIG.ab=JSON.parse(JSON.stringify(AB));
+C.pv=['গোপনীয়তা নীতি',PV,['শিরোনাম','বিবরণ']];ORIG.pv=JSON.parse(JSON.stringify(PV));
+applyContent(load('noorContent',{}));
 const BUILT={witr:'ওয়াজিব',juma:'ফরজ',eid:'ওয়াজিব',janaza:'ফরজে কিফায়া'};
 let npPage=1,npCat='সব';
 const npAll=()=>[...Object.keys(BUILT).filter(k=>L[k]).map(k=>({k,name:L[k][0],cat:BUILT[k],row:null,text:L[k][1].map(r=>r[0]+' '+r[1]).join(' ')})),...NP.map((r,i)=>({k:'np:'+r[0],name:r[0],cat:r[1],row:r,i,text:r.slice(0,10).join(' ')}))];
@@ -1125,13 +1187,17 @@ if(!manual&&(load('noorSrvAdmin',false)||meta.v===load('noorSrvV',0)))return;if(
 const own={},put={};for(const k of meta.parts){const d=(await db.collection('site').doc(k).get()).data();if(!d)throw 0;const val=JSON.parse(d.json);if(k.startsWith('c_'))own[k.slice(2)]=val;else put[{data:'noorData',cats:'noorCats',quiz:'noorQuiz',links:'noorQuizLinks'}[k]]=val}
 put.noorContent=own;put.noorSrvV=meta.v;for(const k in put)localStorage.setItem(k,JSON.stringify(put[k]));location.reload()}catch(e){if(manual)alert('আনা যায়নি।')}}
 const cpRef=id=>db.collection('complaints').doc(id);
-async function cpSend(x){if(!await srvReady)return;const {contact,mine,unsent,del,...d}=x;try{const batch=db.batch();batch.set(cpRef(x.id),{...d,del:false});if(contact)batch.set(db.collection('contacts').doc(x.id),{contact});await batch.commit();delete x.unsent}catch(e){x.unsent=true}saveCp()}
-async function cpFetch(){if(!await srvReady)return;try{const admin=srvAdmin(),q=db.collection('complaints'),snap=await(admin?q:q.where('del','==',false)).limit(300).get(),seen=new Set();
+async function cpSend(x){if(!await srvReady)return;const {contact,mine,unsent,del,...d}=x;try{const batch=db.batch();batch.set(cpRef(x.id),{...d,del:false});if(contact)batch.set(db.collection('contacts').doc(x.id),{contact});await srvWait(batch.commit());delete x.unsent}catch(e){x.unsent=true}saveCp()}
+async function cpFetch(){
+if(!load('noorSrvAdmin',false)&&cp.some(x=>!x.mine)){cp=cp.filter(x=>x.mine);saveCp()}
+if(!await srvReady)return;
+if(!srvAdmin()){for(const x of cp.filter(x=>x.mine&&!x.unsent&&/^N-[A-Z0-9]{20,}$/.test(x.id))){try{const r=(await cpRef(x.id).get()).data();if(r){x.st=ST[r.st]?r.st:x.st;x.reply=String(r.reply||'')}}catch(e){}}saveCp();return}
+try{const admin=true,snap=await db.collection('complaints').limit(300).get(),seen=new Set();
 for(const doc of snap.docs){const r=doc.data(),x=findCp(doc.id);seen.add(doc.id);if(x){x.st=ST[r.st]?r.st:x.st;x.reply=String(r.reply||'');x.del=!!r.del}else if(takeCp(r,true))findCp(r.id).del=!!r.del;
 if(admin){const c=(await db.collection('contacts').doc(doc.id).get()).data();if(c&&findCp(doc.id))findCp(doc.id).contact=String(c.contact).slice(0,200)}}
-if(!admin)cp.forEach(x=>{if(!x.mine&&!seen.has(x.id))x.del=true});saveCp()}catch(e){}}
+saveCp()}catch(e){}}
 async function cpPush(id){const x=findCp(id);if(!await srvReady||!x)return;if(!srvAdmin())return srvNote('পরিবর্তন শুধু এই ডিভাইসে আছে। সার্ভারে লগইন করুন।');try{await cpRef(id).update({st:x.st,reply:x.reply,del:!!x.del})}catch(e){alert('সার্ভারে সংরক্ষণ হয়নি।')}}
-submitCp=(old=>function(){const n=cp.length;old();if(cp.length>n)cpSend(cp[0])})(submitCp);
+submitCp=(old=>function(){const n=cp.length;old();if(cp.length>n){cp[0].unsent=true;saveCp();cpSend(cp[0])}})(submitCp);
 publicCp=(old=>async function(){await cpFetch();old()})(publicCp);
 myCp=(old=>async function(){await cpFetch();old()})(myCp);
 openInbox=(old=>async function(){if(!IS_ADMIN)return;await cpFetch();old()})(openInbox);
@@ -1194,6 +1260,28 @@ if(!n)return alert('আগে লোকেশন বাছুন এবং অ�
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 rmLoadAudio();setInterval(rmTick,15000);document.addEventListener('visibilitychange',rmTick);
 $('remind').addEventListener('click',e=>{if(e.target.id==='remind')e.target.classList.remove('show')});
+
+// Auto-save admin changes to the server
+function srvParts(){const own=load('noorContent',{}),parts={data,cats,quiz:bank},links=load('noorQuizLinks',null);if(links)parts.links=links;for(const k in own)parts['c_'+k]=own[k];return parts}
+const srvSig=()=>{const t=JSON.stringify(srvParts());let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return t.length+':'+h};
+let srvBusy=false,srvWarned='';
+const srvWarn=m=>{srvNote(m);if(srvWarned!==m){srvWarned=m;alert(m)}};
+async function srvAuto(){if(srvBusy||!IS_ADMIN||!db)return;const sig=srvSig();if(sig===load('noorSrvHash',''))return;
+if(!srvAdmin())return srvWarn('পরিবর্তন শুধু এই ফোনে আছে। সার্ভারে জমা করতে অ্যাডমিন প্যানেল থেকে সার্ভারে লগইন করুন।');
+srvBusy=true;try{const meta=(await srvWait(db.collection('site').doc('meta').get())).data();
+if(meta&&meta.v!==load('noorSrvV',0))return srvWarn('সার্ভারে এই ফোনের চেয়ে নতুন কনটেন্ট আছে, তাই নিজে থেকে জমা হয়নি। আগে "সার্ভার থেকে কনটেন্ট আনুন" চাপুন।');
+srvNote('সার্ভারে জমা হচ্ছে…');const parts=srvParts(),batch=db.batch(),v=Date.now();for(const k in parts)batch.set(db.collection('site').doc(k),{json:JSON.stringify(parts[k])});batch.set(db.collection('site').doc('meta'),{v,parts:Object.keys(parts)});
+await srvWait(batch.commit());store('noorSrvV',v);store('noorSrvHash',sig);srvWarned='';srvNote('✓ সব পরিবর্তন সার্ভারে জমা আছে।')}
+catch(e){srvWarn('সার্ভারে জমা হয়নি: '+(e.code||e.message)+'। ইন্টারনেট থাকলে আবার চেষ্টা হবে।')}finally{srvBusy=false}}
+setInterval(srvAuto,4000);
+
+// Minute adjustment for each calculated prayer time
+function ofGet(k){return load('noorOffset',{})[k]||0}
+calcTimes=(old=>function(...a){const r=old(...a);for(const k in r){const o=ofGet(k);if(o&&r[k]){const [h,m]=r[k].split(':').map(Number),t=(h*60+m+o+1440)%1440;r[k]=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}}return r})(calcTimes);
+function ofList(){$('ofBody').innerHTML=P.map(([k,l])=>{const o=ofGet(k);return`<div class="qz"><b>${l}<br><span class="muted">${times[k]?clock(times[k]):'—'}</span></b><button class="secondary" aria-label="${l} এক মিনিট কমান" onclick="ofSet('${k}',-1)">−</button><span style="min-width:64px;text-align:center">${o>0?'+':''}${bn(o)} মি.</span><button class="secondary" aria-label="${l} এক মিনিট বাড়ান" onclick="ofSet('${k}',1)">+</button></div>`}).join('')+btn('সব শূন্য করুন','ofSet()')+'<p class="muted">স্বয়ংক্রিয় সময়ে প্রযোজ্য, হাতে লেখা সময়ে নয়। এটি শুধু এই ফোনে থাকবে।</p>'}
+function ofSet(k,d){const o=load('noorOffset',{});if(k)o[k]=Math.max(-30,Math.min(30,(o[k]||0)+d));else for(const x in o)o[x]=0;store('noorOffset',o);applyAuto();ofList()}
+openSettings=(old=>function(){old();ofList()})(openSettings);
+applyAuto();
 // Back button and Esc close the open popup
 const layers=[...document.querySelectorAll('.modal,.full')];
 const openLayers=()=>layers.filter(m=>m.classList.contains('show')).sort((a,b)=>(+getComputedStyle(a).zIndex)-(+getComputedStyle(b).zIndex));
@@ -1481,5 +1569,36 @@ showDayCard();
 </script>
 <script>
 showNotices();pullNotices();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullNotices()});
+</script>
+<script>
+/* AdMob: শুধু Android অ্যাপে, ইন্টারনেট থাকলে। ব্রাউজারে বা অফলাইনে কিছুই হয় না। */
+(()=>{
+const AdMob=window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins?.AdMob;if(!AdMob)return;
+// আসল অ্যাকাউন্ট হলে নিচের দুটি আইডি বদলে TEST=false করুন
+const TEST=true,BANNER='ca-app-pub-3940256099942544/9214589741',FULL='ca-app-pub-3940256099942544/1033173712';
+const SAFE=['quiz','zakat','qaza','names','baby','debt'],started=Date.now();
+let ready=false,busy=false,banner='none',full=false,loading=false,last=0;
+const nav=document.querySelector('nav'),open=()=>!!document.querySelector('.modal.show');
+async function init(){if(ready||busy||!navigator.onLine)return;busy=true;
+try{await AdMob.initialize({initializeForTesting:TEST,maxAdContentRating:'General'});
+try{const c=await AdMob.requestConsentInfo();if(c.isConsentFormAvailable&&c.status==='REQUIRED')await AdMob.showConsentForm()}catch(e){}
+ready=true}catch(e){}busy=false;sync()}
+// ব্যানার শুধু মূল পাতায়; কোনো পপআপ খুললে লুকানো থাকে
+let queue=Promise.resolve();
+function sync(){queue=queue.then(async()=>{const want=ready&&navigator.onLine&&!open();
+if(want&&banner==='none'){await AdMob.showBanner({adId:BANNER,adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:(nav?.offsetHeight||0)+8,isTesting:TEST});banner='on';document.body.style.paddingBottom=(nav?.offsetHeight||0)+80+'px'}
+else if(want&&banner==='off'){await AdMob.resumeBanner();banner='on'}
+else if(!want&&banner==='on'){await AdMob.hideBanner();banner='off'}}).catch(()=>{});prepare()}
+async function prepare(){if(!ready||full||loading||!navigator.onLine)return;loading=true;
+try{await AdMob.prepareInterstitial({adId:FULL,isTesting:TEST});full=true}catch(e){}loading=false}
+// পূর্ণ পর্দার অ্যাড: নির্দিষ্ট পাতা বন্ধ করলে, ৫ মিনিট বিরতিতে, দিনে সর্বোচ্চ ৩ বার
+async function maybeFull(){const d=daily('noorAd'),now=Date.now();
+if(!full||open()||!navigator.onLine||now-started<120000||now-last<300000||(d.v.n||0)>=3)return;
+full=false;last=now;try{await AdMob.showInterstitial();d.v.n=(d.v.n||0)+1;store('noorAd',d)}catch(e){}prepare()}
+document.querySelectorAll('.modal').forEach(m=>{let was=m.classList.contains('show');
+new MutationObserver(()=>{const is=m.classList.contains('show');if(is===was)return;was=is;sync();if(!is&&SAFE.includes(m.id))setTimeout(maybeFull,300)}).observe(m,{attributes:true,attributeFilter:['class']})});
+addEventListener('online',()=>{init();sync()});addEventListener('offline',sync);
+init();
+})();
 </script>
 </body></html>
