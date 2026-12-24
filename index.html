@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#065f46"><title>নূর — ইসলামিক জীবনসঙ্গী</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
 <style>
 :root{--green:#065f46;--emerald:#059669;--mint:#d1fae5;--pale:#ecfdf5;--ink:#173b31;--muted:#6b827a;--line:#e3eee8;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:#f4faf6;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
@@ -73,7 +77,7 @@ body:not(.admin) .adm{display:none!important}body:not(.admin) .actions .ed{displ
 <body><div class="app">
 <header><div class="top"><div class="brand"><div class="logo">☪</div><div><h1>নূর</h1><small>প্রতিদিনের ইসলামিক সঙ্গী</small></div></div><div class="date" id="today"></div></div>
 <div class="greeting"><h2>আসসালামু আলাইকুম 🌿</h2><p>জ্ঞান, আমল ও প্রশান্তিতে ভরে উঠুক আপনার দিন।</p></div>
-<div class="prayer" id="prayers"></div><div class="pbar"><span id="nextPrayer"></span><button onclick="openTimes()">সময় ঠিক করুন</button></div><div id="ntHome" style="color:var(--ink);margin-top:12px"></div></header>
+<div class="prayer" id="prayers"></div><div class="pbar"><span id="nextPrayer"></span><button onclick="openTimes()">সময় ঠিক করুন</button></div><div id="ntHome" style="color:var(--ink);margin-top:12px"></div><button id="installBtn" hidden style="margin-top:10px;width:100%;border:0;border-radius:10px;padding:10px;background:#fde68a;color:#064e3b;font-weight:700">📲 অ্যাপটি ফোনে ইনস্টল করুন</button></header>
 <main id="home">
 <div class="section-head"><h3>খুঁজুন আপনার প্রয়োজন</h3><span class="muted">সব এক জায়গায়</span></div>
 <div class="search">⌕ <input id="search" placeholder="দোয়া, জিকির, আরবি বা সূত্র দিয়ে খুঁজুন..." oninput="render()"></div>
@@ -1600,5 +1604,13 @@ new MutationObserver(()=>{const is=m.classList.contains('show');if(is===was)retu
 addEventListener('online',()=>{init();sync()});addEventListener('offline',sync);
 init();
 })();
+</script>
+<script>
+// Install button and offline support
+(()=>{const b=document.getElementById('installBtn');let ev=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true});
+addEventListener('appinstalled',()=>b.hidden=true);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 </script>
 </body></html>
