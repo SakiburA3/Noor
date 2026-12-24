@@ -403,7 +403,7 @@ $('sdList').innerHTML=SD.filter(x=>(sdCat==='সব'||x[0]===sdCat)&&[x[0],x[1],
 // দোয়া মুখস্থ মোড
 let mmRows=[],mmOpen=new Set();
 function memoRows(){if(mmSet==='h')return DAY_H.map(x=>({k:'h:'+x[0],title:x[0],ar:x[1],pr:'',tr:x[2]}));let ed=document.body.classList.contains('editing'),seen=new Set();
-return[...data.filter(x=>x.arabic&&(x.ok||ed)&&['দোয়া ও দুরুদ','জিকির ও আযকার'].includes(x.category)).map(x=>({k:'d'+x.id,title:x.title,ar:x.arabic,pr:pronOf(x),tr:x.text})),...SD.map(x=>({k:'s:'+x[1],title:x[1],ar:x[2],pr:x[3],tr:x[4]}))].filter(x=>{let a=x.ar.replace(/[^\u0621-\u064A]/g,'');return!seen.has(a)&&seen.add(a)})}
+return[...data.filter(x=>x.arabic&&['দোয়া ও দুরুদ','জিকির ও আযকার'].includes(x.category)).map(x=>({k:'d'+x.id,title:x.title,ar:x.arabic,pr:pronOf(x),tr:x.text})),...SD.map(x=>({k:'s:'+x[1],title:x[1],ar:x[2],pr:x[3],tr:x[4]}))].filter(x=>{let a=x.ar.replace(/[^\u0621-\u064A]/g,'');return!seen.has(a)&&seen.add(a)})}
 let mmSet='d';
 function openH40(){openMemo('h')}
 function openMemo(set){mmSet=set==='h'?'h':'d';$('memo').querySelector('h3').textContent=mmSet==='h'?'৪০ হাদিস':'দোয়া মুখস্থ মোড';$('mmShow').options[0].text=mmSet==='h'?'সব হাদিস':'সব দোয়া';$('mmHide').value=mmSet==='h'?'':'ar';mmOpen=new Set();showMemo();$('memo').classList.add('show')}
@@ -1573,6 +1573,31 @@ showDayCard();
 </script>
 <script>
 showNotices();pullNotices();document.addEventListener('visibilitychange',()=>{if(!document.hidden)pullNotices()});
+</script>
+<script>
+/* নতুন কনটেন্ট সাথে সাথে ইউজারের কাছে পৌঁছানো */
+(()=>{
+const meta=()=>db.collection('site').doc('meta');
+// সার্ভার থেকে আনার পর এই ফোনে কোনো অপ্রকাশিত পরিবর্তন নেই
+if(load('noorSrvFresh',false)){store('noorSrvHash',srvSig());localStorage.removeItem('noorSrvFresh')}
+const pull=srvPull;srvPull=async(...a)=>{const before=localStorage.getItem('noorSrvV');store('noorSrvFresh',true);await pull(...a);if(localStorage.getItem('noorSrvV')===before)localStorage.removeItem('noorSrvFresh')};
+// অ্যাডমিন: সার্ভারে নতুন লেখা থাকলে আগে সেটা আনা হয়, নইলে নিজে থেকে প্রকাশ আটকে থাকে
+async function adminSync(){if(!await srvReady||!auth.currentUser||!load('noorSrvAdmin',false))return;
+try{const v=(await meta().get()).data()?.v;if(!v||v===load('noorSrvV',0))return;
+const hash=load('noorSrvHash','');if(hash&&hash===srvSig())await srvPull(true);
+else if(!hash)await srvPull(true)}catch(e){}}
+const login=srvLogin;srvLogin=async(...a)=>{await login(...a);await adminSync()};
+// অ্যাডমিন: প্রকাশ হলে ছোট বার্তা
+const note=document.createElement('div');note.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:90px;z-index:999;background:#065f46;color:#fff;padding:8px 16px;border-radius:20px;display:none;white-space:nowrap';note.textContent='✓ সবার জন্য প্রকাশ হয়েছে';document.body.appendChild(note);
+let sent=load('noorSrvV',0);
+setInterval(()=>{const v=load('noorSrvV',0);if(v!==sent){sent=v;if(IS_ADMIN){note.style.display='block';setTimeout(()=>note.style.display='none',2500)}}},1000);
+// ইউজার: অ্যাপ খোলা থাকতেই নতুন লেখা আসে; পড়ার মাঝখানে পাতা রিলোড হয় না
+let newer=false,working=false;
+async function apply(){if(!newer||working||load('noorSrvAdmin',false)||!navigator.onLine||document.querySelector('.modal.show,.full.show')||scrollY>100||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;working=true;try{await srvPull()}finally{working=false}}
+srvReady.then(ok=>{if(!ok)return;if(load('noorSrvAdmin',false))return adminSync();
+meta().onSnapshot(s=>{const v=s.data()?.v;newer=!!v&&v!==load('noorSrvV',0);apply()},()=>{})});
+setInterval(apply,5000);
+})();
 </script>
 <script>
 /* AdMob: শুধু Android অ্যাপে, ইন্টারনেট থাকলে। ব্রাউজারে বা অফলাইনে কিছুই হয় না। */
